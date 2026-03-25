@@ -1,0 +1,48 @@
+<%= form_with model: @product, 
+              url: @product.new_record? ? admin_products_path(admin_key: 'secret123') : admin_product_path(@product, admin_key: 'secret123'), 
+              local: true, 
+              multipart: true do |form| %>
+  
+  <% if @product.errors.any? %>
+    <div class="alert alert-danger">
+      <h4>Найдены ошибки:</h4>
+      <ul>
+        <% @product.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :name, "Название товара", class: "form-label" %>
+    <%= form.text_field :name, class: "form-control", placeholder: "Например: Ноутбук Apple MacBook Air" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :price, "Цена (₽)", class: "form-label" %>
+    <%= form.number_field :price, step: 0.01, class: "form-control", placeholder: "Например: 59990" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :description, "Описание", class: "form-label" %>
+    <%= form.text_area :description, class: "form-control", rows: 5, placeholder: "Подробное описание товара..." %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :image, "Изображение товара", class: "form-label" %>
+    <%= form.file_field :image, class: "form-control", accept: "image/*" %>
+    <% if @product.image.attached? %>
+      <div class="mt-2">
+        <%= image_tag @product.image, class: "img-thumbnail", style: "max-height: 100px" %>
+        <p class="text-muted small mt-1">Текущее изображение. Загрузите новое, чтобы заменить.</p>
+      </div>
+    <% end %>
+    <div class="form-text">Поддерживаются форматы: JPG, PNG, GIF</div>
+  </div>
+
+  <div class="mt-4">
+    <%= form.submit "Сохранить товар", class: "btn btn-primary" %>
+    <%= link_to "Отмена", admin_products_path(admin_key: 'secret123'), class: "btn btn-secondary ms-2" %>
+  </div>
+<% end %>

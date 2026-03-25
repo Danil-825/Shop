@@ -1,0 +1,72 @@
+<h1 class="mb-4">Наши товары</h1>
+
+<!-- Форма поиска -->
+<div class="row mb-4">
+  <div class="col-md-6 mx-auto">
+    <%= form_with url: products_path, method: :get, local: true do |form| %>
+      <div class="input-group">
+        <%= form.text_field :search, 
+                            value: params[:search], 
+                            placeholder: "🔍 Поиск товаров...", 
+                            class: "form-control form-control-lg" %>
+        <%= form.submit "Найти", class: "btn btn-primary btn-lg" %>
+        <% if params[:search].present? %>
+          <%= link_to "Очистить", products_path, class: "btn btn-secondary btn-lg" %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<!-- Список товаров -->
+<div class="row">
+  <% if @products.empty? %>
+    <div class="col-12">
+      <div class="alert alert-info text-center">
+        <h4>Товары не найдены</h4>
+        <p>Попробуйте изменить поисковый запрос или <%= link_to "посмотреть все товары", products_path %></p>
+      </div>
+    </div>
+  <% else %>
+    <% @products.each do |product| %>
+      <div class="col-md-4 col-lg-3 mb-4">
+        <div class="card h-100 shadow-sm">
+          <!-- Изображение товара -->
+          <% if product.image.attached? %>
+            <%= image_tag product.image, class: "card-img-top", style: "height: 200px; object-fit: cover" %>
+          <% else %>
+            <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px">
+              <span class="text-muted">📷 Нет фото</span>
+            </div>
+          <% end %>
+          
+          <div class="card-body">
+            <h5 class="card-title"><%= product.name %></h5>
+            <p class="card-text text-muted" style="min-height: 60px">
+              <%= truncate(product.description, length: 80) %>
+            </p>
+            <p class="card-text">
+              <strong class="text-primary fs-4">
+                <%= number_to_currency(product.price, unit: "₽", format: "%n %u") %>
+              </strong>
+            </p>
+            <div class="d-grid gap-2">
+              <%= link_to "Подробнее", product, class: "btn btn-outline-primary" %>
+              <%= button_to "🛒 В корзину", add_to_cart_path(product_id: product.id), 
+                            method: :post, 
+                            class: "btn btn-success",
+                            form: { style: "width: 100%" } %>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  <% end %>
+</div>
+
+<!-- Кнопка добавления товара (видна только в админке) -->
+<% if params[:admin_key] == 'secret123' %>
+  <div class="fixed-bottom m-3 text-end">
+    <%= link_to "➕ Добавить товар", new_admin_product_path(admin_key: 'secret123'), class: "btn btn-success btn-lg shadow" %>
+  </div>
+<% end %>

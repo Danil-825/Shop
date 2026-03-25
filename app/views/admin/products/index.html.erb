@@ -1,0 +1,33 @@
+<h1 class="mb-4">Управление товарами</h1>
+
+<div class="table-responsive">
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Название</th>
+        <th>Цена</th>
+        <th>Действия</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @products.each do |product| %>
+        <tr>
+          <td><%= product.id %></td>
+          <td><%= product.name %></td>
+          <td><%= number_to_currency(product.price, unit: "₽", format: "%n %u") %></td>
+          <td>
+            <%= link_to "Редактировать", edit_admin_product_path(product, admin_key: 'secret123'), class: "btn btn-sm btn-warning" %>
+            <%= button_to "Удалить", admin_product_path(product, admin_key: 'secret123'), 
+                          method: :delete, 
+                          data: { confirm: "Вы уверены?" },
+                          class: "btn btn-sm btn-danger" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<%= link_to "➕ Добавить товар", new_admin_product_path(admin_key: 'secret123'), class: "btn btn-success" %>
+<%= link_to "← На главную", root_path, class: "btn btn-secondary" %>

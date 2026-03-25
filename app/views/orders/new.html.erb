@@ -1,0 +1,66 @@
+<h1 class="mb-4">Оформление заказа</h1>
+
+<div class="row">
+  <div class="col-md-7">
+    <div class="card">
+      <div class="card-body">
+        <h5>Контактные данные</h5>
+        
+        <%= form_with model: @order, local: true do |form| %>
+          <% if @order.errors.any? %>
+            <div class="alert alert-danger">
+              <ul>
+                <% @order.errors.full_messages.each do |message| %>
+                  <li><%= message %></li>
+                <% end %>
+              </ul>
+            </div>
+          <% end %>
+          
+          <div class="mb-3">
+            <%= form.label :name, "Ваше имя", class: "form-label" %>
+            <%= form.text_field :name, class: "form-control", required: true %>
+          </div>
+          
+          <div class="mb-3">
+            <%= form.label :email, "Email", class: "form-label" %>
+            <%= form.email_field :email, class: "form-control", required: true %>
+          </div>
+          
+          <div class="mb-3">
+            <%= form.label :phone, "Телефон", class: "form-label" %>
+            <%= form.telephone_field :phone, class: "form-control", required: true %>
+          </div>
+          
+          <div class="mb-3">
+            <%= form.label :address, "Адрес доставки", class: "form-label" %>
+            <%= form.text_area :address, class: "form-control", rows: 3, required: true %>
+          </div>
+          
+          <%= form.submit "Оформить заказ", class: "btn btn-primary btn-lg w-100" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-5">
+    <div class="card">
+      <div class="card-body">
+        <h5>Ваш заказ</h5>
+        <table class="table table-sm">
+          <% @cart.cart_items.each do |item| %>
+            <tr>
+              <td><%= item.product.name %></td>
+              <td>x<%= item.quantity %></td>
+              <td class="text-end"><%= number_to_currency(item.total_price, unit: "₽", format: "%n %u") %></td>
+            </tr>
+          <% end %>
+          <tr class="table-light">
+            <th colspan="2">Итого:</th>
+            <th class="text-end"><%= number_to_currency(@cart.total_price, unit: "₽", format: "%n %u") %></th>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
