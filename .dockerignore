@@ -1,51 +1,77 @@
-# See https://docs.docker.com/engine/reference/builder/#dockerignore-file for more about ignoring files.
+# Git
+.git/
+.gitignore
 
-# Ignore git directory.
-/.git/
-/.gitignore
+# Bundler
+.bundle
+vendor/bundle
 
-# Ignore bundler config.
-/.bundle
+# Environment files
+.env
+.env.*
+.env.local
+.env.production
 
-# Ignore all environment files.
-/.env*
+# Rails credentials
+config/master.key
+config/credentials/*.key
 
-# Ignore all default key files.
-/config/master.key
-/config/credentials/*.key
-
-# Ignore all logfiles and tempfiles.
-/log/*
-/tmp/*
+# Logs
+log/*
+tmp/*
 !/log/.keep
 !/tmp/.keep
 
-# Ignore pidfiles, but keep the directory.
-/tmp/pids/*
+# PID files
+tmp/pids/*
 !/tmp/pids/.keep
 
-# Ignore storage (uploaded files in development and any SQLite databases).
-/storage/*
+# Storage (uploads)
+storage/*
 !/storage/.keep
-/tmp/storage/*
+tmp/storage/*
 !/tmp/storage/.keep
 
-# Ignore assets.
-/node_modules/
-/app/assets/builds/*
+# Node modules
+node_modules/
+
+# Assets
+app/assets/builds/*
 !/app/assets/builds/.keep
-/public/assets
+public/assets
+public/packs
 
-# Ignore CI service files.
-/.github
+# CI/CD
+.github
+.gitlab-ci.yml
 
-# Ignore Kamal files.
-/config/deploy*.yml
-/.kamal
+# Deployment
+config/deploy*.yml
+.kamal
+.dockerignore
+docker-compose.yml
+docker-compose*.yml
 
-# Ignore development files
-/.devcontainer
+# Development
+.devcontainer
+.vscode
+.idea
+.DS_Store
 
-# Ignore Docker-related files
-/.dockerignore
-/Dockerfile*
+# Test
+coverage/
+spec/
+test/
+
+# Database
+*.sqlite3
+*.sqlite3-*
+db/*.sqlite3
+db/*.sqlite3-*
+
+# Logs and temp
+*.log
+*.pid
+
+!package.json
+!yarn.lock
