@@ -20,6 +20,7 @@ RUN apt-get update -qq && \
     zlib1g-dev \
     libreadline-dev \
     libffi-dev \
+    netcat-openbsd \
     && rm -rf /var/lib/apt/lists/*
 
 # Копируем Gemfile и устанавливаем гемы
